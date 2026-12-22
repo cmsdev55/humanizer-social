@@ -1,0 +1,39 @@
+name: Daily social post
+on:
+  schedule:
+    - cron: "0 14 * * *"   # 14:00 UTC = 19:00 Pakistan time
+  workflow_dispatch:
+    inputs:
+      date:
+        description: "Post the item for this date (YYYY-MM-DD). Empty = today."
+        required: false
+      dry_run:
+        description: "Dry run: print only, post nothing"
+        type: boolean
+        default: false
+permissions:
+  contents: read
+  issues: write
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Post today's item
+        run: node scripts/post.mjs
+        env:
+          POST_DATE: ${{ inputs.date }}
+          DRY_RUN: ${{ inputs.dry_run && '1' || '' }}
+          MEDIA_BASE: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}
+          OWNER: ${{ github.repository_owner }}
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          X_API_KEY: ${{ secrets.X_API_KEY }}
+          X_API_SECRET: ${{ secrets.X_API_SECRET }}
+          X_ACCESS_TOKEN: ${{ secrets.X_ACCESS_TOKEN }}
+          X_ACCESS_SECRET: ${{ secrets.X_ACCESS_SECRET }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
