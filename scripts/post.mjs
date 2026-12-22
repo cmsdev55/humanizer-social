@@ -14,7 +14,7 @@ import crypto from "node:crypto";
 
 const env = process.env;
 const DRY = env.DRY_RUN === "1";
-const GRAPH = "https://graph.facebook.com/v21.0";
+const GRAPH = "https://graph.facebook.com/v25.0";
 const today = env.POST_DATE || new Date().toISOString().slice(0, 10);
 const schedule = JSON.parse(fs.readFileSync(new URL("../schedule.json", import.meta.url)));
 const item = schedule.find((s) => s.date === today);
